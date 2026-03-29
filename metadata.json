@@ -1,0 +1,5 @@
+{
+  "name": "Nexus Commerce",
+  "description": "A high-performance E-Commerce platform featuring a microservices-inspired architecture with JWT authentication, real-time order tracking, and an event-driven notification system.",
+  "requestFramePermissions": []
+}

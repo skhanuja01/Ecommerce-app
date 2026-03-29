@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A registered user of the Nexus Commerce platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth UID." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's full name." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "The user's role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "An item available for purchase in the catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique product ID." },
+        "name": { "type": "string", "description": "The product name." },
+        "price": { "type": "number", "description": "The price in USD." },
+        "stock": { "type": "integer", "description": "Current inventory count." },
+        "category": { "type": "string", "description": "The product category." },
+        "image": { "type": "string", "format": "uri", "description": "The product image URL." },
+        "rating": { "type": "number", "description": "The average user rating." }
+      },
+      "required": ["id", "name", "price", "stock", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A purchase record for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique order ID." },
+        "userId": { "type": "string", "description": "The UID of the user who placed the order." },
+        "items": { 
+          "type": "array", 
+          "items": { "type": "object" }, 
+          "description": "The list of items purchased." 
+        },
+        "total": { "type": "number", "description": "The total order amount." },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "SUCCESS", "CANCELLED"], "description": "The current order status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the order was placed." }
+      },
+      "required": ["id", "userId", "items", "total", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product catalog documents."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Order records."
+    }
+  }
+}
